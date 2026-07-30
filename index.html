@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch Tập Build Cơ Bắp 8 Tuần | Skinny & Skinny Fat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-card: rgba(18, 26, 43, 0.75);
+      --bg-card-hover: rgba(26, 37, 60, 0.85);
+      --border-card: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(6, 182, 212, 0.3);
+      --primary: #06b6d4;
+      --primary-glow: rgba(6, 182, 212, 0.25);
+      --secondary: #8b5cf6;
+      --secondary-glow: rgba(139, 92, 246, 0.25);
+      --accent-green: #10b981;
+      --accent-orange: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-sub: #64748b;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.12) 0%, transparent 40%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Header */
+    header {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+      position: relative;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .title-group h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .title-group p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .badge-profile {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      color: #38bdf8;
+      font-weight: 500;
+    }
+
+    /* Mode & Week Selectors */
+    .controls-bar {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 4px;
+    }
+
+    .btn-toggle {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-toggle.active {
+      background: linear-gradient(135deg, var(--primary), #0284c7);
+      color: #fff;
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    .select-week {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Tabs Navigation */
+    .tabs-nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      color: var(--text-muted);
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(6, 182, 212, 0.2));
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 0 16px var(--primary-glow);
+    }
+
+    /* Tab Contents */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Workout Schedule Layout */
+    .schedule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .day-selector {
+      display: flex;
+      gap: 8px;
+    }
+
+    .day-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      color: var(--text-muted);
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .day-btn.active {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+      box-shadow: 0 4px 12px var(--secondary-glow);
+    }
+
+    /* Exercise Card */
+    .exercise-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s ease;
+    }
+
+    .exercise-card:hover {
+      border-color: rgba(6, 182, 212, 0.3);
+    }
+
+    .ex-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .ex-title-group h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .ex-meta {
+      display: flex;
+      gap: 12px;
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .ex-meta span {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .btn-tips {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-tips:hover {
+      background: rgba(6, 182, 212, 0.15);
+    }
+
+    /* Sets Table */
+    .sets-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .sets-table th {
+      text-align: left;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      padding-bottom: 8px;
+    }
+
+    .sets-table td {
+      padding: 6px 4px;
+    }
+
+    .set-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.4);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 6px;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .set-row.completed {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .set-num {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      width: 45px;
+    }
+
+    .set-input-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .set-input-group label {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .input-mini {
+      width: 65px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-card);
+      border-radius: 6px;
+      color: #fff;
+      padding: 6px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .input-mini:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-check-set {
+      margin-left: auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-card);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .set-row.completed .btn-check-set {
+      background: var(--accent-green);
+      color: #fff;
+      border-color: var(--accent-green);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+    }
+
+    /* Rest Timer Floating Bar */
+    .timer-card {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 16px 24px;
+      position: sticky;
+      bottom: 16px;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+      z-index: 99;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .timer-display {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .timer-clock {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-timer {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-timer:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-timer-stop {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #f87171;
+    }
+
+    /* Progression Hint Badge */
+    .progression-hint {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px dashed rgba(245, 158, 11, 0.4);
+      color: var(--accent-orange);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Stats & Body Log Tab */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .stat-box h4 {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-val {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 8px 0 4px 0;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-action {
+      background: linear-gradient(135deg, var(--primary), #0284c7);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px var(--primary-glow);
+      transition: all 0.2s;
+    }
+
+    .btn-action:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px var(--primary-glow);
+    }
+
+    /* History Table */
+    .history-list {
+      margin-top: 16px;
+    }
+
+    .history-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+
+    /* Tips Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #0f172a;
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      max-width: 550px;
+      width: 100%;
+      padding: 24px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .btn-close {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .header-top { flex-direction: column; align-items: flex-start; }
+      .set-row { flex-wrap: wrap; }
+      .timer-card { flex-direction: column; align-items: stretch; text-align: center; }
+      .timer-display { justify-content: center; }
+      .timer-controls { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="header-top">
+        <div class="title-group">
+          <h1>⚡ Lịch Tập Build Cơ Bắp 8 Tuần</h1>
+          <p>Lộ trình tối ưu cho Skinny & Skinny Fat (Tăng cân & Tạo phom cơ đẹp)</p>
+        </div>
+        <div class="badge-profile">
+          <span>👤 Nam 1m74 - 64kg → Target 68-72kg</span>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group">
+          <button class="btn-toggle active" id="btn-mode-hostel" onclick="setMode('hostel')">🏋️ Trên Trọ (Tạ Đơn)</button>
+          <button class="btn-toggle" id="btn-mode-home" onclick="setMode('home')">🎗️ Ở Nhà (Dây Kháng Lực)</button>
+        </div>
+
+        <select class="select-week" id="week-select" onchange="changeWeek()">
+          <option value="1">Tuần 1-2: Học Kỹ Thuật (Phom chuẩn)</option>
+          <option value="3">Tuần 3-4: Tăng Rep (Tích lũy volume)</option>
+          <option value="5">Tuần 5-6: Tăng Tạ (Tăng sức mạnh)</option>
+          <option value="7">Tuần 7-8: Cường Độ Cao (Bứt phá)</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="switchTab('workout')">🏋️‍♂️ Buổi Tập Hôm Nay</button>
+      <button class="tab-btn" onclick="switchTab('stats')">📊 Nhật Ký & Chỉ Số</button>
+      <button class="tab-btn" onclick="switchTab('nutrition')">🥗 Dinh Dưỡng Lean Bulk</button>
+      <button class="tab-btn" onclick="switchTab('guide')">📚 Hướng Dẫn Kỹ Thuật</button>
+    </div>
+
+    <!-- TAB 1: WORKOUT RUNNER -->
+    <div id="tab-workout" class="tab-content active">
+      <div class="schedule-header">
+        <div class="day-selector">
+          <button class="day-btn active" id="btn-day-a" onclick="setDay('A')">Buổi A (Ngực/Vai/Lưng/Đùi)</button>
+          <button class="day-btn" id="btn-day-b" onclick="setDay('B')">Buổi B (Đùi sau/Lưng/Tay/Vai)</button>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-muted);" id="schedule-pattern-text">
+          💡 Lịch tuần này: Thứ 2 (A) - Thứ 4 (B) - Thứ 6 (A)
+        </div>
+      </div>
+
+      <!-- Exercise List Container -->
+      <div id="exercise-list">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- TAB 2: STATS & BODY LOG -->
+    <div id="tab-stats" class="tab-content">
+      <div class="card-grid">
+        <div class="stat-box">
+          <h4>Cân Nặng Hiện Tại</h4>
+          <div class="stat-val" id="stat-weight-val">64.0 kg</div>
+          <p style="font-size: 0.8rem; color: var(--accent-green);">Mục tiêu: 68 - 72 kg</p>
+        </div>
+        <div class="stat-box">
+          <h4>Vòng Tay (Thả lỏng)</h4>
+          <div class="stat-val" id="stat-arm-val">-- cm</div>
+          <p style="font-size: 0.8rem; color: var(--text-muted);">Đo ở đỉnh cơ tay trước</p>
+        </div>
+        <div class="stat-box">
+          <h4>Vòng Ngực</h4>
+          <div class="stat-val" id="stat-chest-val">-- cm</div>
+          <p style="font-size: 0.8rem; color: var(--text-muted);">Đo ngang đỉnh ngực</p>
+        </div>
+        <div class="stat-box">
+          <h4>Vòng Bụng (Skinny Fat check)</h4>
+          <div class="stat-val" id="stat-waist-val">-- cm</div>
+          <p style="font-size: 0.8rem; color: var(--text-muted);">Đo ngang rốn (thả lỏng)</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <h3 style="margin-bottom: 14px; color: var(--primary);">📝 Ghi Nhận Tiến Độ Hàng Tuần (Mỗi Chủ Nhật)</h3>
+        <form id="body-log-form" onsubmit="saveBodyLog(event)">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;">
+            <div class="form-group">
+              <label>Cân nặng (kg)</label>
+              <input type="number" step="0.1" class="form-control" id="input-log-weight" required placeholder="64.5">
+            </div>
+            <div class="form-group">
+              <label>Vòng Tay (cm)</label>
+              <input type="number" step="0.5" class="form-control" id="input-log-arm" placeholder="30">
+            </div>
+            <div class="form-group">
+              <label>Vòng Ngực (cm)</label>
+              <input type="number" step="0.5" class="form-control" id="input-log-chest" placeholder="92">
+            </div>
+            <div class="form-group">
+              <label>Vòng Bụng (cm)</label>
+              <input type="number" step="0.5" class="form-control" id="input-log-waist" placeholder="78">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Ghi chú cảm nhận (Sức mạnh, độ phồng cơ, giấc ngủ...)</label>
+            <input type="text" class="form-control" id="input-log-notes" placeholder="Tuần 2: Tập Goblet Squat mượt hơn, đẩy ngực tăng được 1 rep...">
+          </div>
+          <button type="submit" class="btn-action">Lưu Chỉ Số Tuần</button>
+        </form>
+
+        <h4 style="margin-top: 24px; margin-bottom: 12px; color: #fff;">Lịch Sử Chỉ Số</h4>
+        <div class="history-list" id="history-container">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: NUTRITION LEAN BULK -->
+    <div id="tab-nutrition" class="tab-content">
+      <div class="card-grid">
+        <div class="stat-box" style="border-color: rgba(6, 182, 212, 0.3);">
+          <h4>Target Năng Lượng (Lean Bulk)</h4>
+          <div class="stat-val" style="color: var(--primary);">~2,350 - 2,500</div>
+          <p style="font-size: 0.8rem; color: var(--text-muted);">Calo/ngày (Dư 250 - 300 kcal để không tích mỡ bụng)</p>
+        </div>
+        <div class="stat-box" style="border-color: rgba(139, 92, 246, 0.3);">
+          <h4>Target Protein Hằng Ngày</h4>
+          <div class="stat-val" style="color: var(--secondary);">110 - 130g</div>
+          <p style="font-size: 0.8rem; color: var(--text-muted);">Tương đương 1.8 - 2.0g Protein / kg cân nặng</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <h3 style="color: var(--primary); margin-bottom: 12px;">🥩 Nguồn Thức Ăn Giá Rẻ & Tiện Cho Sinh Viên/Người Đi Làm</h3>
+        <table class="sets-table" style="font-size: 0.9rem;">
+          <thead>
+            <tr>
+              <th>Thực Phẩm</th>
+              <th>Khối Lượng / Đơn Vị</th>
+              <th>Protein Thu Được</th>
+              <th>Ghi Chú Chế Biến</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>🍳 Trứng gà</td>
+              <td>2 quả lớn</td>
+              <td>~12 - 14g</td>
+              <td>Luộc / Ốp la ít dầu</td>
+            </tr>
+            <tr>
+              <td>🍗 Ức gà tươi</td>
+              <td>200g (sống)</td>
+              <td>~44 - 46g</td>
+              <td>Luộc / Áp chảo gia vị / Nồi chiên không dầu</td>
+            </tr>
+            <tr>
+              <td>🐖 Thịt lợn nạc (thăn)</td>
+              <td>150g</td>
+              <td>~30 - 33g</td>
+              <td>Luộc / Xào hành tây</td>
+            </tr>
+            <tr>
+              <td>🐟 Cá thu / Cá ngừ hủ</td>
+              <td>1 hộp hoặc 150g</td>
+              <td>~25 - 30g</td>
+              <td>Tiện lợi, nhiều Omega-3 tốt cho cơ thể</td>
+            </tr>
+            <tr>
+              <td>🥛 Sữa tươi không đường</td>
+              <td>500ml</td>
+              <td>~16g</td>
+              <td>Uống phụ giữa các bữa ăn</td>
+            </tr>
+            <tr>
+              <td>🧊 Đậu phụ (Tàu hũ)</td>
+              <td>2 bìa lớn (200g)</td>
+              <td>~16 - 18g</td>
+              <td>Luộc / Rán sơ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: TECHNIQUE GUIDE -->
+    <div id="tab-guide" class="tab-content">
+      <div class="exercise-card">
+        <h3 style="color: var(--primary); margin-bottom: 12px;">🎯 Bí Quyết Tập Chuẩn Cho Người Mới (Tránh Chấn Thương)</h3>
+        <ul style="padding-left: 20px; line-height: 1.8; color: var(--text-muted); font-size: 0.92rem;">
+          <li><strong style="color: #fff;">Quy tắc Tempo (2-1-0):</strong> Hạ tạ từ từ trong 2 giây (Cảm nhận nhóm cơ căng ra), nâng lên dứt khoát 1 giây. Không thả rơi tạ tự do.</li>
+          <li><strong style="color: #fff;">Quy tắc RIR (Reps in Reserve):</strong> Chọn mức tạ sao cho khi kết thúc set, bạn vẫn còn sức làm thêm được 1 - 3 rep nữa. Không cần ép tập đến mức sập nguồn (failure) ở giai đoạn mới tập.</li>
+          <li><strong style="color: #fff;">Thời gian nghỉ:</strong> Bài nặng (Squat, Deadlift, Floor Press): nghỉ 90 - 120s. Bài nhẹ (Tay, Vai, Bụng): nghỉ 60 - 90s.</li>
+          <li><strong style="color: #fff;">Biên độ chuyển động (ROM):</strong> Đi hết biên độ an toàn của khớp. Không đi nửa hành trình trừ khi cố tình tăng cảm giác cơ.</li>
+        </ul>
+      </div>
+
+      <div id="guide-list">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- REST TIMER FLOATING CARD -->
+    <div class="timer-card">
+      <div class="timer-display">
+        <span style="font-size: 1.2rem;">⏱️ Đếm Giờ Nghỉ:</span>
+        <span class="timer-clock" id="timer-clock">01:30</span>
+      </div>
+      <div class="timer-controls">
+        <button class="btn-timer" onclick="startTimer(60)">60s (Nhẹ)</button>
+        <button class="btn-timer" onclick="startTimer(90)">90s (Vừa)</button>
+        <button class="btn-timer" onclick="startTimer(120)">120s (Nặng)</button>
+        <button class="btn-timer btn-timer-stop" onclick="stopTimer()">Dừng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS MODAL -->
+  <div class="modal-overlay" id="tips-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Hướng Dẫn Kỹ Thuật</h3>
+        <button class="btn-close" onclick="closeTipsModal()">&times;</button>
+      </div>
+      <div id="modal-content" style="line-height: 1.6; color: var(--text-muted); font-size: 0.92rem;">
+        <!-- Content -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Database of Exercises & Program
+    const workoutData = {
+      hostel: {
+        A: [
+          { id: 'goblet_squat', name: 'Goblet Squat (Gánh đùi)', sets: 4, reps: '8 - 12', weightDef: '8 - 10kg', rest: 120, target: 'Đùi trước, Mông', tips: 'Giữ tạ sát ngực, lưng thẳng, hạ hông xuống sâu qua gối (nếu dẻo), gối mở theo hướng mũi chân.' },
+          { id: 'push_up', name: 'Push-up (Chống đẩy)', sets: 3, reps: 'Gần thất bại (còn 1-2 rep)', weightDef: 'Bodyweight', rest: 90, target: 'Ngực, Vai trước, Tay sau', tips: 'Khủy tay khép góc 45 độ so với thân người, siết mông và bụng phẳng như tấm ván.' },
+          { id: 'floor_press', name: 'Dumbbell Floor Press (Đẩy ngực trên sàn)', sets: 4, reps: '8 - 12', weightDef: '5 - 7.5kg/tay', rest: 90, target: 'Ngực, Tay sau', tips: 'Nằm ngửa trên sàn, khủy tay chạm nhẹ sàn 1 giây rồi đẩy dứt khoát lên, ép ngực lại.' },
+          { id: 'one_arm_row', name: 'One-arm Dumbbell Row (Kéo lưng 1 tay)', sets: 4, reps: '10 - 12 / bên', weightDef: '7.5 - 10kg', rest: 90, target: 'Lưng xô, Cẳng tay', tips: 'Chống 1 tay lên ghế/giường, kéo tạ về hướng hông (không kéo về ngực), siết chặt xô ở đỉnh.' },
+          { id: 'shoulder_press', name: 'Dumbbell Shoulder Press (Đẩy vai ngồi/đứng)', sets: 3, reps: '8 - 12', weightDef: '4 - 6kg/tay', rest: 90, target: 'Vai trước & Vai giữa', tips: 'Không ưỡn lưng quá đà, đẩy tạ lên cao qua đầu nhưng không khóa khớp khủy tay.' },
+          { id: 'plank', name: 'Plank (Gồng bụng)', sets: 3, reps: '45 - 60 giây', weightDef: 'Bodyweight', rest: 60, target: 'Cơ bụng lõi (Core)', tips: 'Căng chặt mông và gồng chặt bụng như chuẩn bị đỡ 1 cú đấm.' }
+        ],
+        B: [
+          { id: 'rdl', name: 'Romanian Deadlift (Kéo đùi sau/mông)', sets: 4, reps: '8 - 12', weightDef: '8 - 10kg/tay', rest: 120, target: 'Đùi sau, Mông, Lưng dưới', tips: 'Đẩy hông ra sau tối đa, giữ lưng thẳng tuyệt đối, tạ đi sát dọc chân đến dưới gối.' },
+          { id: 'bulgarian_squat', name: 'Bulgarian Split Squat (Squat 1 chân)', sets: 3, reps: '10 / bên', weightDef: '4 - 6kg/tay hoặc BW', rest: 90, target: 'Đùi trước, Mông', tips: 'Đặt 1 chân ra sau lên ghế/giường, hạ trọng tâm chân trước xuống vuông góc 90 độ.' },
+          { id: 'bent_row', name: 'Bent-over Dumbbell Row (Kéo lưng gập người)', sets: 4, reps: '8 - 12', weightDef: '6 - 8kg/tay', rest: 90, target: 'Lưng giữa, Xô', tips: 'Gập người 45 độ, giữ lưng thẳng, kéo tạ sát thân về phía bụng dưới.' },
+          { id: 'incline_pushup', name: 'Floor Press phụ / Incline Push-up', sets: 3, reps: '10 - 12', weightDef: '5 - 7.5kg', rest: 90, target: 'Ngực trên / Ngực', tips: 'Chân đặt trên sàn, tay chống cao hơn hoặc đẩy tạ floor press với tempo chậm.' },
+          { id: 'lat_raise', name: 'Dumbbell Lateral Raise (Bay vai ngang)', sets: 3, reps: '12 - 15', weightDef: '2.5 - 4kg/tay', rest: 60, target: 'Vai giữa (Tạo vai rộng V-shape)', tips: 'Nâng tạ sang 2 bên như rót nước, không dùng đà vung người, hạ tạ chậm.' },
+          { id: 'db_curl', name: 'Dumbbell Biceps Curl (Cuốn tay trước)', sets: 3, reps: '10 - 12', weightDef: '4 - 6kg/tay', rest: 60, target: 'Cơ tay trước (Biceps)', tips: 'Khủy tay cố định sát sườn, không vung vai lấy đà, siết tay ở đỉnh 1s.' },
+          { id: 'triceps_ext', name: 'Overhead Triceps Extension (Duỗi tay sau)', sets: 3, reps: '10 - 12', weightDef: '4 - 6kg', rest: 60, target: 'Cơ tay sau (Triceps)', tips: 'Giữ 1 quả tạ bằng 2 tay đưa sau đầu, duỗi thẳng tay lên cao.' }
+        ]
+      },
+      home: {
+        A: [
+          { id: 'band_squat', name: 'Squat với dây kháng lực', sets: 4, reps: '12 - 15', weightDef: 'Dây vừa/nặng', rest: 90, target: 'Đùi trước, Mông', tips: 'Đạp lên dây, hai tay giữ đầu dây ở vai, squat xuống sâu.' },
+          { id: 'push_up_home', name: 'Push-up (Chống đẩy)', sets: 3, reps: 'Gần thất bại', weightDef: 'Bodyweight', rest: 90, target: 'Ngực, Vai, Tay sau', tips: 'Tập đúng phom chuẩn.' },
+          { id: 'band_chest_press', name: 'Band Chest Press (Đẩy ngực dây)', sets: 4, reps: '10 - 15', weightDef: 'Dây kháng lực', rest: 90, target: 'Ngực', tips: 'Vòng dây sau lưng, đẩy 2 tay ra trước ép chặt ngực.' },
+          { id: 'band_row', name: 'Band Row (Kéo lưng dây)', sets: 4, reps: '10 - 15', weightDef: 'Dây kháng lực', rest: 90, target: 'Lưng xô', tips: 'Móc dây vào chân hoặc cửa, kéo về hông.' },
+          { id: 'band_shoulder', name: 'Band Shoulder Press (Đẩy vai dây)', sets: 3, reps: '10 - 15', weightDef: 'Dây kháng lực', rest: 90, target: 'Vai', tips: 'Đẫm lên dây, đẩy 2 tay lên cao qua đầu.' },
+          { id: 'plank_home', name: 'Plank (Gồng bụng)', sets: 3, reps: '45 - 60s', weightDef: 'BW', rest: 60, target: 'Core', tips: 'Siết bụng phẳng.' }
+        ],
+        B: [
+          { id: 'band_rdl', name: 'Band Romanian Deadlift', sets: 4, reps: '12', weightDef: 'Dây kháng lực', rest: 90, target: 'Đùi sau, Mông', tips: 'Đẫm lên dây, gập hông kéo căng đùi sau.' },
+          { id: 'bulgarian_home', name: 'Bulgarian Split Squat', sets: 3, reps: '10 / chân', weightDef: 'BW', rest: 90, target: 'Đùi, Mông', tips: 'Tập từng chân một.' },
+          { id: 'face_pull', name: 'Band Face Pull (Kéo dây mặt)', sets: 3, reps: '12 - 15', weightDef: 'Dây kháng lực', rest: 60, target: 'Vai sau, Lưng trên', tips: 'Kéo dây về phía trán/mắt, mở 2 khủy tay rộng ra.' },
+          { id: 'band_lat_raise', name: 'Band Lateral Raise', sets: 3, reps: '12 - 15', weightDef: 'Dây nhẹ', rest: 60, target: 'Vai giữa', tips: 'Đẫm dây nâng tay ngang vai.' },
+          { id: 'band_curl', name: 'Band Biceps Curl', sets: 3, reps: '12 - 15', weightDef: 'Dây kháng lực', rest: 60, target: 'Tay trước', tips: 'Cuốn tay siết cơ.' },
+          { id: 'band_triceps', name: 'Band Triceps Pushdown', sets: 3, reps: '12 - 15', weightDef: 'Dây kháng lực', rest: 60, target: 'Tay sau', tips: 'Móc dây lên cao, duỗi tay xuống.' },
+          { id: 'leg_raise', name: 'Leg Raise (Co gối/nâng chân)', sets: 3, reps: '12 - 15', weightDef: 'BW', rest: 60, target: 'Bụng dưới', tips: 'Nằm ngửa nâng chân gồng bụng.' }
+        ]
+      }
+    };
+
+    // State Variables
+    let currentMode = 'hostel'; // 'hostel' | 'home'
+    let currentWeek = '1';
+    let currentDay = 'A';
+    let timerInterval = null;
+    let timerSecondsLeft = 0;
+
+    // Load Saved State from LocalStorage
+    function loadState() {
+      const savedLogs = localStorage.getItem('workout_logs_v1');
+      if (savedLogs) {
+        window.userLogs = JSON.parse(savedLogs);
+      } else {
+        window.userLogs = { completedSets: {}, exerciseData: {}, bodyLogs: [] };
+      }
+      renderExerciseList();
+      renderBodyLogHistory();
+      renderGuideList();
+    }
+
+    function saveState() {
+      localStorage.setItem('workout_logs_v1', JSON.stringify(window.userLogs));
+    }
+
+    // Set Equipment Mode
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById('btn-mode-hostel').classList.toggle('active', mode === 'hostel');
+      document.getElementById('btn-mode-home').classList.toggle('active', mode === 'home');
+      renderExerciseList();
+    }
+
+    // Change Week
+    function changeWeek() {
+      currentWeek = document.getElementById('week-select').value;
+      const patternText = (parseInt(currentWeek) % 2 !== 0) 
+        ? '💡 Lịch tuần này: Thứ 2 (A) - Thứ 4 (B) - Thứ 6 (A)' 
+        : '💡 Lịch tuần này: Thứ 2 (B) - Thứ 4 (A) - Thứ 6 (B)';
+      document.getElementById('schedule-pattern-text').innerText = patternText;
+      renderExerciseList();
+    }
+
+    // Set Day A/B
+    function setDay(day) {
+      currentDay = day;
+      document.getElementById('btn-day-a').classList.toggle('active', day === 'A');
+      document.getElementById('btn-day-b').classList.toggle('active', day === 'B');
+      renderExerciseList();
+    }
+
+    // Switch Tabs
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+      
+      event.currentTarget.classList.add('active');
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+    }
+
+    // Render Exercise List
+    function renderExerciseList() {
+      const container = document.getElementById('exercise-list');
+      const exercises = workoutData[currentMode][currentDay];
+      
+      let html = '';
+      exercises.forEach((ex, idx) => {
+        const logKey = `${currentMode}_W${currentWeek}_${currentDay}_${ex.id}`;
+        const exState = window.userLogs.exerciseData[logKey] || {};
+
+        let setsRowsHtml = '';
+        for (let s = 1; s <= ex.sets; s++) {
+          const setKey = `${logKey}_set_${s}`;
+          const isDone = window.userLogs.completedSets[setKey] || false;
+          const savedWeight = exState[`w_${s}`] !== undefined ? exState[`w_${s}`] : '';
+          const savedReps = exState[`r_${s}`] !== undefined ? exState[`r_${s}`] : '';
+
+          setsRowsHtml += `
+            <div class="set-row ${isDone ? 'completed' : ''}" id="row-${setKey}">
+              <div class="set-num">Set ${s}</div>
+              <div class="set-input-group">
+                <label>Tạ (kg):</label>
+                <input type="number" step="0.5" class="input-mini" value="${savedWeight}" placeholder="${ex.weightDef.split('kg')[0] || ''}" onchange="updateSetData('${logKey}', 'w_${s}', this.value)">
+              </div>
+              <div class="set-input-group">
+                <label>Reps:</label>
+                <input type="number" class="input-mini" value="${savedReps}" placeholder="10" onchange="updateSetData('${logKey}', 'r_${s}', this.value)">
+              </div>
+              <button class="btn-check-set" onclick="toggleSetDone('${setKey}', ${ex.rest})">
+                ${isDone ? '✓' : ''}
+              </button>
+            </div>
+          `;
+        }
+
+        html += `
+          <div class="exercise-card">
+            <div class="ex-header">
+              <div class="ex-title-group">
+                <h3>${idx + 1}. ${ex.name}</h3>
+                <div class="ex-meta">
+                  <span>Target: ${ex.target}</span>
+                  <span>Set x Rep: <strong>${ex.sets} x ${ex.reps}</strong></span>
+                  <span>Gợi ý: ${ex.weightDef}</span>
+                </div>
+              </div>
+              <button class="btn-tips" onclick="showTips('${ex.name}', '${ex.tips}')">💡 Mẹo kỹ thuật</button>
+            </div>
+
+            <div class="sets-table">
+              ${setsRowsHtml}
+            </div>
+
+            <div class="progression-hint">
+              <span>📈 Mẹo Progressive Overload: Đạt ${ex.reps} rep mượt ở tất cả các set -> Tăng +1 đến 2.5kg ở buổi sau!</span>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // Toggle Set Completion & Trigger Timer
+    function toggleSetDone(setKey, restSec) {
+      const isDone = !window.userLogs.completedSets[setKey];
+      window.userLogs.completedSets[setKey] = isDone;
+      saveState();
+
+      const row = document.getElementById(`row-${setKey}`);
+      if (row) {
+        row.classList.toggle('completed', isDone);
+        row.querySelector('.btn-check-set').innerText = isDone ? '✓' : '';
+      }
+
+      if (isDone) {
+        startTimer(restSec);
+      }
+    }
+
+    // Update Input Data
+    function updateSetData(logKey, field, val) {
+      if (!window.userLogs.exerciseData[logKey]) {
+        window.userLogs.exerciseData[logKey] = {};
+      }
+      window.userLogs.exerciseData[logKey][field] = val;
+      saveState();
+    }
+
+    // Rest Timer Logic with Sound Beep
+    function startTimer(seconds) {
+      clearInterval(timerInterval);
+      timerSecondsLeft = seconds;
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        timerSecondsLeft--;
+        updateTimerDisplay();
+
+        if (timerSecondsLeft <= 3 && timerSecondsLeft > 0) {
+          playBeep(440, 0.15); // Short beep count down
+        } else if (timerSecondsLeft <= 0) {
+          clearInterval(timerInterval);
+          playBeep(880, 0.5); // Final high beep when rest is done!
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerSecondsLeft = 0;
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSecondsLeft / 60);
+      const secs = timerSecondsLeft % 60;
+      document.getElementById('timer-clock').innerText = 
+        `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    // Web Audio Synthesizer Beep
+    function playBeep(freq, duration) {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    // Save Body Metrics Log
+    function saveBodyLog(e) {
+      e.preventDefault();
+      const weight = parseFloat(document.getElementById('input-log-weight').value);
+      const arm = parseFloat(document.getElementById('input-log-arm').value) || null;
+      const chest = parseFloat(document.getElementById('input-log-chest').value) || null;
+      const waist = parseFloat(document.getElementById('input-log-waist').value) || null;
+      const notes = document.getElementById('input-log-notes').value || '';
+
+      const logItem = {
+        date: new Date().toLocaleDateString('vi-VN'),
+        week: currentWeek,
+        weight, arm, chest, waist, notes
+      };
+
+      window.userLogs.bodyLogs.unshift(logItem);
+      saveState();
+
+      document.getElementById('body-log-form').reset();
+      renderBodyLogHistory();
+    }
+
+    function renderBodyLogHistory() {
+      const container = document.getElementById('history-container');
+      const logs = window.userLogs.bodyLogs || [];
+
+      if (logs.length > 0) {
+        document.getElementById('stat-weight-val').innerText = `${logs[0].weight} kg`;
+        if (logs[0].arm) document.getElementById('stat-arm-val').innerText = `${logs[0].arm} cm`;
+        if (logs[0].chest) document.getElementById('stat-chest-val').innerText = `${logs[0].chest} cm`;
+        if (logs[0].waist) document.getElementById('stat-waist-val').innerText = `${logs[0].waist} cm`;
+      }
+
+      if (logs.length === 0) {
+        container.innerHTML = '<p style="color: var(--text-muted); font-size: 0.88rem;">Chưa có dữ liệu chỉ số. Hãy ghi nhận vào cuối mỗi tuần!</p>';
+        return;
+      }
+
+      let html = '';
+      logs.forEach(item => {
+        html += `
+          <div class="history-item">
+            <div>
+              <strong style="color: var(--primary);">Tuần ${item.week} (${item.date})</strong>
+              <div style="color: var(--text-muted); font-size: 0.82rem; margin-top: 2px;">
+                ${item.arm ? `Bắp tay: ${item.arm}cm | ` : ''}
+                ${item.chest ? `Ngực: ${item.chest}cm | ` : ''}
+                ${item.waist ? `Bụng: ${item.waist}cm` : ''}
+              </div>
+              ${item.notes ? `<div style="color: var(--text-sub); font-size: 0.78rem; margin-top: 2px;">"${item.notes}"</div>` : ''}
+            </div>
+            <div style="font-size: 1.1rem; font-weight: 700; color: #fff;">
+              ${item.weight} kg
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // Render Full Technique Guide List
+    function renderGuideList() {
+      const container = document.getElementById('guide-list');
+      const allEx = [...workoutData.hostel.A, ...workoutData.hostel.B];
+      
+      let html = '';
+      allEx.forEach(ex => {
+        html += `
+          <div class="exercise-card">
+            <h4 style="color: var(--primary); font-size: 1rem; margin-bottom: 6px;">${ex.name}</h4>
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">${ex.tips}</p>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    // Modal Tips Handlers
+    function showTips(title, tips) {
+      document.getElementById('modal-title').innerText = title;
+      document.getElementById('modal-content').innerText = tips;
+      document.getElementById('tips-modal').classList.add('active');
+    }
+
+    function closeTipsModal() {
+      document.getElementById('tips-modal').classList.remove('active');
+    }
+
+    // Init App
+    window.onload = loadState;
+  </script>
+</body>
+</html>
